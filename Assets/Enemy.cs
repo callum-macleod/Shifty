@@ -22,6 +22,9 @@ public class Enemy : MonoBehaviour
         if (!alive) return false;
         
         alive = false;
+        gameObject.SetActive(false);
+        Destroy(gameObject, 0.5f);
+        
         return true;
     }
 }

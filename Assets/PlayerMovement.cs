@@ -68,6 +68,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] InputActionReference keyboardForward;
     [SerializeField] InputActionReference blink;
     [SerializeField] InputActionReference sk8;
+    [SerializeField] InputActionReference shoot;
 
     [SerializeField] GameObject ringEffect;
     [SerializeField] SpriteRenderer ballWhite;
@@ -76,6 +77,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] SpriteRenderer arrowBlack;
     [SerializeField] GameObject ball;
     [SerializeField] GameObject arrow;
+
+
+    [SerializeField] Transform autoAim;
+    [SerializeField] GameObject shot;
 
     void FixedUpdate()
     {
@@ -409,11 +414,24 @@ public class PlayerMovement : MonoBehaviour
         abilityLockout = true;
     }
 
+
+    void DoShootReq(InputAction.CallbackContext ctx) => DoShoot();
+    void DoShoot()
+    {
+        //print(Time.time + " stuff");
+        GameObject shot1 = Instantiate(shot);
+        shot1.transform.position = transform.position + autoAim.right;
+        shot1.transform.right = autoAim.right;
+        //shot1.k
+    }
+
+
     private void OnEnable()
     {
         blink.action.started += DoBlinkReq;
         sk8.action.started += DoSk8Req;
         sk8.action.canceled += EndSk8Req;
+        shoot.action.started += DoShootReq;
     }
 
     float EaseOutCubic(float x)

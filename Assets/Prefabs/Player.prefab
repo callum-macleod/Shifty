@@ -733,6 +733,7 @@ MonoBehaviour:
   keyboardForward: {fileID: 5101074963742163149, guid: 2741b3c8dfdd09a4086065434b2c239e, type: 3}
   blink: {fileID: 9032383053996748632, guid: 2741b3c8dfdd09a4086065434b2c239e, type: 3}
   sk8: {fileID: 97635948827815470, guid: 2741b3c8dfdd09a4086065434b2c239e, type: 3}
+  shoot: {fileID: 1504210219175405321, guid: 2741b3c8dfdd09a4086065434b2c239e, type: 3}
   ringEffect: {fileID: 4902215812957906393, guid: 98f4854581b709a4f80c25b146cd6f95, type: 3}
   ballWhite: {fileID: 160353557294321573}
   ballBlack: {fileID: 2103246996410225535}
@@ -740,6 +741,8 @@ MonoBehaviour:
   arrowBlack: {fileID: 4308293820960641899}
   ball: {fileID: 3687555306911583963}
   arrow: {fileID: 8906299622178002347}
+  autoAim: {fileID: 4037873893211754613}
+  shot: {fileID: 2614720131139928955, guid: d880e4aaa13608c4396cb7b3b0d9b1f9, type: 3}
 --- !u!114 &3918524521063665216
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -126,6 +126,15 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Shoot"",
+                    ""type"": ""Button"",
+                    ""id"": ""2c9393fd-dbab-4e5a-b858-35f4cc416fee"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -194,6 +203,28 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
                     ""action"": ""Forward"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ca49d094-a184-4a42-ab61-5e176ba16abc"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Shoot"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5f7923bf-4b83-4d31-80ff-ce60fc9049a7"",
+                    ""path"": ""<Mouse>/press"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Shoot"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -206,6 +237,7 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
         m_ActionMap_Blink = m_ActionMap.FindAction("Blink", throwIfNotFound: true);
         m_ActionMap_Sk8 = m_ActionMap.FindAction("Sk8", throwIfNotFound: true);
         m_ActionMap_Forward = m_ActionMap.FindAction("Forward", throwIfNotFound: true);
+        m_ActionMap_Shoot = m_ActionMap.FindAction("Shoot", throwIfNotFound: true);
     }
 
     ~@ShiftyControls()
@@ -290,6 +322,7 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_ActionMap_Blink;
     private readonly InputAction m_ActionMap_Sk8;
     private readonly InputAction m_ActionMap_Forward;
+    private readonly InputAction m_ActionMap_Shoot;
     /// <summary>
     /// Provides access to input actions defined in input action map "ActionMap".
     /// </summary>
@@ -317,6 +350,10 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "ActionMap/Forward".
         /// </summary>
         public InputAction @Forward => m_Wrapper.m_ActionMap_Forward;
+        /// <summary>
+        /// Provides access to the underlying input action "ActionMap/Shoot".
+        /// </summary>
+        public InputAction @Shoot => m_Wrapper.m_ActionMap_Shoot;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -355,6 +392,9 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
             @Forward.started += instance.OnForward;
             @Forward.performed += instance.OnForward;
             @Forward.canceled += instance.OnForward;
+            @Shoot.started += instance.OnShoot;
+            @Shoot.performed += instance.OnShoot;
+            @Shoot.canceled += instance.OnShoot;
         }
 
         /// <summary>
@@ -378,6 +418,9 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
             @Forward.started -= instance.OnForward;
             @Forward.performed -= instance.OnForward;
             @Forward.canceled -= instance.OnForward;
+            @Shoot.started -= instance.OnShoot;
+            @Shoot.performed -= instance.OnShoot;
+            @Shoot.canceled -= instance.OnShoot;
         }
 
         /// <summary>
@@ -446,5 +489,12 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnForward(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Shoot" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnShoot(InputAction.CallbackContext context);
     }
 }

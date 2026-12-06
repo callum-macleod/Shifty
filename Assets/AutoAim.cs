@@ -22,17 +22,34 @@ public class AutoAim : MonoBehaviour
     {
         Collider2D[] nearbyEnemies = Physics2D.OverlapCircleAll(transform.position, radius.lossyScale.x / 2, Utils.LayerToLayerMask(Layers.Enemy));
 
-        Aim = nearbyEnemies.Select(e => e.transform.position - transform.position)
-                .OrderBy(vec => vec.magnitude).FirstOrDefault();
+        var target = nearbyEnemies.Select(e => new { transform = e.transform, distance = e.transform.position - transform.position})
+                .OrderBy(e => e.distance.magnitude).FirstOrDefault();
 
-        print(Aim.magnitude > 0);
+        if (target == null) return;
 
-        radius.gameObject.SetActive(Aim.magnitude == 0);
-        aimIndicator.gameObject.SetActive(Aim.magnitude > 0);
+        Aim = target.distance;
+        aimIndicator.gameObject.SetActive(Aim.magnitude < radius.localScale.x / 2f);
 
-        transform.right = Aim;
+        print(Aim + " " + transform.right);
 
-        aimIndicator.localScale = new Vector3(Aim.magnitude, startWidth, 1);
-        aimIndicator.localPosition = Vector3.right * Aim.magnitude / 2f;
+        Vector3 right = Vector3.ProjectOnPlane(transform.right, Vector3.forward);
+        Vector3 aim = Vector3.ProjectOnPlane(Aim, Vector3.forward);
+
+        var angleDiff = Vector3.SignedAngle(right, aim, Vector3.forward);
+        var rotation = Quaternion.AngleAxis(angleDiff, Vector3.forward);
+
+        transform.right = rotation * transform.right;
+
+        aimIndicator.localScale = new Vector3(Aim.magnitude * 0.5f, startWidth, 1);
+        Vector3 aimIndicatorLength = Vector3.right * Aim.magnitude / 2f;
+        aimIndicator.localPosition = aimIndicatorLength - 0.5f * aimIndicatorLength;
+
+
+
+        //transform.right = Aim;
+
+        //aimIndicator.localScale = new Vector3(Aim.magnitude/* * 0.7f*/, startWidth, 1);
+        //Vector3 aimIndicatorLength = Vector3.right * Aim.magnitude / 2f;
+        //aimIndicator.localPosition = aimIndicatorLength /*- 0.3f * aimIndicatorLength*/;
     }
 }
