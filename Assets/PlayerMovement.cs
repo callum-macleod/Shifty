@@ -259,7 +259,7 @@ public class PlayerMovement : MonoBehaviour
                                 : 0f;
             float newGrace = defaultBlinkGrace + additionalGrace;
 
-
+            // construct potential blink points
             Vector2 p1 = (Vector2)transform.position + MvmtInput.normalized * defaultBlinkSpeed * blinkDuration;
             Vector2[] potentialPoints = new Vector2[]
             {
@@ -288,10 +288,10 @@ public class PlayerMovement : MonoBehaviour
                 RaycastHit2D hit = Physics2D.Raycast(last, lastToPos, lastToPos.magnitude, Utils.LayerToLayerMask(Layers.Wall));
                 if (hit.collider != null)
                 {
-                    if ((hit.point - pos).magnitude > (p1 - pos).magnitude)
+                    if ((hit.point - pos).magnitude > (p1 - pos).magnitude)  
                         blinkPredeterminedEndpoint = hit.point;
                     else
-                        blinkPredeterminedEndpoint = p1;
+                        blinkPredeterminedEndpoint = p1;  // if wall closer than min blink distance, take the min distance instead
 
                     blinkPredeterminedEndpoint += MvmtInput.normalized * transform.localScale.x * 1f;
                 }
