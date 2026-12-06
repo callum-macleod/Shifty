@@ -40,7 +40,7 @@ public class EnergyMeter : MonoBehaviour
 
         blinkMeter1.fillAmount = blinkCharges < 1 ? 0f : currentDuration/blinkCooldown;
         blinkMeter2.fillAmount = blinkCharges >= 1 ? 1f : currentDuration / blinkCooldown;
-        print(blinkCharges);
+        //print(blinkCharges);
     }
 
     void TickBlinkCd()

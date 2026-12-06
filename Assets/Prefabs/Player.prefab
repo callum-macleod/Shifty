@@ -538,7 +538,7 @@ GameObject:
   - component: {fileID: 3841630075918456727}
   - component: {fileID: 5024284942726812702}
   m_Layer: 0
-  m_Name: Square
+  m_Name: AimIndicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -604,7 +604,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.7294118, g: 0, b: 0.3647059, a: 1}
+  m_Color: {r: 0.7294118, g: 0, b: 0.3647059, a: 0.2509804}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -922,7 +922,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11e5ed256afd7014490ef5224b5599b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: {fileID: 7311895587418294069}
+  radius: {fileID: 8913126517450070906}
+  aimIndicator: {fileID: 3841630075918456727}
 --- !u!1 &6397768858873659374
 GameObject:
   m_ObjectHideFlags: 0
@@ -1223,7 +1224,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.73, g: 0, b: 0.36356866, a: 0.0627451}
+  m_Color: {r: 0.73, g: 0, b: 0.36356866, a: 0.03137255}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
