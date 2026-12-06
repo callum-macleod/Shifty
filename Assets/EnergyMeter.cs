@@ -10,20 +10,22 @@ public class EnergyMeter : MonoBehaviour
 {
     public float Energy { get; private set; } = 1f;
     float energyRegenRate = 0.5f;
-    float blinkCost = 0.3f;
-    float sk8Cost = 0.1f;
+    float sk8Cost = 0.2f;
     float minEnergyToStartSk8 = 0.1f;
 
     float currentDuration = float.MaxValue;
-    float blinkCooldown = 1f;
+    float blinkCooldown = 2f;
     int blinkCharges = 2;
-    [SerializeField] Image blinkMeter;
+    [SerializeField] Image blinkMeter1;
+    [SerializeField] Image blinkMeter2;
 
 
     // Start is called before the first frame update
     void Start()
     {
         GetComponent<Image>().fillAmount = 1;
+        blinkMeter1.fillAmount = 1;
+        blinkMeter2.fillAmount = 1;
     }
 
     // Update is called once per frame
@@ -36,7 +38,8 @@ public class EnergyMeter : MonoBehaviour
 
         TickBlinkCd();
 
-        blinkMeter.fillAmount = 0.5f * (blinkCharges + currentDuration);
+        blinkMeter1.fillAmount = blinkCharges < 1 ? 0f : currentDuration/blinkCooldown;
+        blinkMeter2.fillAmount = blinkCharges >= 1 ? 1f : currentDuration / blinkCooldown;
         print(blinkCharges);
     }
 
@@ -80,11 +83,15 @@ public class EnergyMeter : MonoBehaviour
 
     public bool CanStartSk8()
     {
+        return true;  // testing without energy for sk8
+
         return Energy > minEnergyToStartSk8;
     }
 
     public bool ExpendSk8()
     {
+        return true;  // testing without energy for sk8
+
         if (Energy >= sk8Cost * Time.deltaTime)
         {
             Energy -= sk8Cost * Time.deltaTime;
