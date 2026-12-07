@@ -25,10 +25,18 @@ public class AutoAim : MonoBehaviour
         var target = nearbyEnemies.Select(e => new { transform = e.transform, distance = e.transform.position - transform.position})
                 .OrderBy(e => e.distance.magnitude).FirstOrDefault();
 
-        if (target == null) return;
+        if (target == null)
+        {
+            aimIndicator.gameObject.SetActive(false);
+            radius.GetComponent<SpriteRenderer>().color = radius.GetComponent<SpriteRenderer>().color.WithAlpha(0.03f);
+            return;
+        }
 
         Aim = target.distance;
         aimIndicator.gameObject.SetActive(Aim.magnitude < radius.localScale.x / 2f);
+        float newAlpha = Aim.magnitude > radius.localScale.x / 2f
+            ? 0.03f : 0.015f;
+        radius.GetComponent<SpriteRenderer>().color = radius.GetComponent<SpriteRenderer>().color.WithAlpha(newAlpha);
 
         print(Aim + " " + transform.right);
 
