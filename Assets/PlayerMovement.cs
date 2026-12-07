@@ -418,13 +418,30 @@ public class PlayerMovement : MonoBehaviour
     void DoShootReq(InputAction.CallbackContext ctx) => DoShoot();
     void DoShoot()
     {
+        if (!autoAim.GetComponent<AutoAim>().HasTarget)
+            return;
+
         //print(Time.time + " stuff");
         GameObject shot1 = Instantiate(shot);
-        shot1.transform.position = transform.position + autoAim.right;
         shot1.transform.right = autoAim.right;
-        //shot1.k
+        shot1.transform.position = transform.position + shot1.transform.right;
+
+        GameObject shot2 = Instantiate(shot);
+        shot2.transform.right = autoAim.right;
+        shot2.transform.Rotate(Vector3.forward, 5f);
+        shot2.transform.position = transform.position + shot2.transform.right + shot2.transform.up * 0.25f;
+
+        GameObject shot3 = Instantiate(shot);
+        shot3.transform.right = autoAim.right;
+        shot3.transform.Rotate(Vector3.forward, -5f);
+        shot3.transform.position = transform.position + shot3.transform.right - shot3.transform.up * 0.25f;
     }
 
+
+    public void BlinkReset()
+    {
+        energyMeter.AddBlinkCharge();
+    }
 
     private void OnEnable()
     {

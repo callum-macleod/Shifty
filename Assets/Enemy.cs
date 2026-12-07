@@ -2,20 +2,18 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    PlayerMovement _playerMov;
+    PlayerMovement playerMov
+    {
+        get
+        {
+            if (_playerMov == null)
+                _playerMov = GameObject.Find("Player").GetComponent<PlayerMovement>();
+            return _playerMov;
+        }
+    }
 
     bool alive = true;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public bool Die()
     {
@@ -24,7 +22,9 @@ public class Enemy : MonoBehaviour
         alive = false;
         gameObject.SetActive(false);
         Destroy(gameObject, 0.5f);
-        
+
+        playerMov.BlinkReset();
+
         return true;
     }
 }

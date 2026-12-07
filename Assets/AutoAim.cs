@@ -8,6 +8,7 @@ public class AutoAim : MonoBehaviour
     [SerializeField] Transform aimIndicator;
 
     public Vector3 Aim { get; private set; }
+    public bool HasTarget = false;
 
     float startWidth;
 
@@ -29,8 +30,11 @@ public class AutoAim : MonoBehaviour
         {
             aimIndicator.gameObject.SetActive(false);
             radius.GetComponent<SpriteRenderer>().color = radius.GetComponent<SpriteRenderer>().color.WithAlpha(0.03f);
+            HasTarget = false;
             return;
         }
+
+        HasTarget = true;
 
         Aim = target.distance;
         aimIndicator.gameObject.SetActive(Aim.magnitude < radius.localScale.x / 2f);

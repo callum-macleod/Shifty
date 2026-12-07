@@ -38,8 +38,7 @@ public class EnergyMeter : MonoBehaviour
 
         TickBlinkCd();
 
-        blinkMeter1.fillAmount = blinkCharges < 1 ? 0f : currentDuration/blinkCooldown;
-        blinkMeter2.fillAmount = blinkCharges >= 1 ? 1f : currentDuration / blinkCooldown;
+        UpdateVisuals();
         //print(blinkCharges);
     }
 
@@ -60,6 +59,28 @@ public class EnergyMeter : MonoBehaviour
         }
     }
 
+    public void AddBlinkCharge()
+    {
+        if (blinkCharges < 2)
+        {
+            currentDuration = blinkCooldown + 0.1f;
+            blinkCharges++;
+        }
+
+        UpdateVisuals();
+    }
+
+    void UpdateVisuals()
+    {
+        if (blinkCharges == 2)
+        {
+            blinkMeter1.fillAmount = blinkMeter2.fillAmount = 1f;
+            return;
+        }
+
+        blinkMeter1.fillAmount = blinkCharges < 1 ? 0f : currentDuration / blinkCooldown;
+        blinkMeter2.fillAmount = blinkCharges >= 1 ? 1f : currentDuration / blinkCooldown;
+    }
 
     public void RegenEnergy()
     {
