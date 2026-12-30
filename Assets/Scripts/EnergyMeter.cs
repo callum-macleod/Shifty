@@ -28,6 +28,11 @@ public class EnergyMeter : MonoBehaviour
         blinkMeter2.fillAmount = 1;
     }
 
+    public void ResetCooldown()
+    {
+        currentDuration = float.MaxValue;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -63,7 +68,7 @@ public class EnergyMeter : MonoBehaviour
     {
         if (blinkCharges < 2)
         {
-            currentDuration = blinkCooldown + 0.1f;
+            //currentDuration = blinkCooldown + 0.1f; // pretty sure this creates a bug
             blinkCharges++;
         }
 

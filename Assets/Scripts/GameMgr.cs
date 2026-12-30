@@ -27,6 +27,16 @@ public class GameMgr : MonoBehaviour
 
     private void DoStart()
     {
+        foreach (Enemy enemy in FindObjectsByType<Enemy>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            enemy.Revive();
+        };
+
+        FindFirstObjectByType<EnergyMeter>().AddBlinkCharge();
+        FindFirstObjectByType<EnergyMeter>().AddBlinkCharge();
+        FindFirstObjectByType<EnergyMeter>().ResetCooldown();
+        player.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
+
         player.transform.position = startPos.position;
         waitForMovement = true;
         started = false;
@@ -40,7 +50,7 @@ public class GameMgr : MonoBehaviour
         if (started)
         {
             TimeSpan ts = TimeSpan.FromSeconds(Time.time - timeOfStart);
-            timer.text =  ts.ToString("m\\:ss\\:fff");
+            timer.text = (ts < TimeSpan.Zero ? "-" : "") + ts.ToString("m\\:ss\\:fff");
         }
     }
 
@@ -52,5 +62,10 @@ public class GameMgr : MonoBehaviour
             timeOfStart = Time.time;
             waitForMovement = false;
         }
+    }
+
+    public void DropSeconds(float s)
+    {
+        timeOfStart += s;
     }
 }
