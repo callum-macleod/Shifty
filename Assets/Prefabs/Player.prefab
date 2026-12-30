@@ -468,7 +468,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1801672677682203402}
   - component: {fileID: 5209765538364212090}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: EnemyCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}

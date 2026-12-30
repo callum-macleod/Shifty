@@ -469,7 +469,7 @@ public class PlayerMovement : MonoBehaviour
         if (collision == null) return;
         
 
-        if (collision.collider.gameObject.layer == 6 || collision.collider.gameObject.layer == 7)
+        if (collision.collider.gameObject.layer == (int)Layers.Wall || collision.collider.gameObject.layer == (int)Layers.Enemy || collision.collider.gameObject.layer == (int)Layers.NonBlinkable)
         {
             if ((blinking && blinkPredeterminedEndpoint == null) || sk8ing)
             {
