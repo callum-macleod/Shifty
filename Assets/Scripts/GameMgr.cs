@@ -15,6 +15,7 @@ public class GameMgr : MonoBehaviour
     float timeOfStart = 0f;
     bool started = false;
     bool waitForMovement = true;
+    public bool complete = false;
 
     private void OnEnable()
     {
@@ -36,18 +37,26 @@ public class GameMgr : MonoBehaviour
         FindFirstObjectByType<EnergyMeter>().AddBlinkCharge();
         FindFirstObjectByType<EnergyMeter>().ResetCooldown();
         player.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
+        timer.color = Color.white;
 
         player.transform.position = startPos.position;
         waitForMovement = true;
         started = false;
+        complete = false;
         timer.text = "Move to start";
+    }
+
+    public void Complete()
+    {
+        complete = true;
+        timer.color = Color.green;
     }
 
     private void Update()
     {
         if (waitForMovement) WaitForMovement();
 
-        if (started)
+        if (started && !complete)
         {
             TimeSpan ts = TimeSpan.FromSeconds(Time.time - timeOfStart);
             timer.text = (ts < TimeSpan.Zero ? "-" : "") + ts.ToString("m\\:ss\\:fff");
