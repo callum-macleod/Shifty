@@ -293,10 +293,18 @@ public class PlayerMovement : MonoBehaviour
                 RaycastHit2D hit = Physics2D.Raycast(last, lastToPos, lastToPos.magnitude, Utils.LayerToLayerMask(Layers.Wall));
                 if (hit.collider != null)
                 {
-                    if ((hit.point - pos).magnitude > (p1 - pos).magnitude)  
+                    // if portal in blink path, go to center of portal
+                    RaycastHit2D hitPortal = Physics2D.Raycast(last, lastToPos, lastToPos.magnitude, Utils.LayerToLayerMask(Layers.Portal));
+                    if (hitPortal.collider != null)
+                        blinkPredeterminedEndpoint = hitPortal.transform.position;
+
+                    // blink to far side of the furthest wall
+                    else if ((hit.point - pos).magnitude > (p1 - pos).magnitude)  
                         blinkPredeterminedEndpoint = hit.point;
+                    
+                    // if wall closer than min blink distance, take the min distance instead
                     else
-                        blinkPredeterminedEndpoint = p1;  // if wall closer than min blink distance, take the min distance instead
+                        blinkPredeterminedEndpoint = p1;  
 
                     blinkPredeterminedEndpoint += MvmtInput.normalized * transform.localScale.x * 1f;
                 }

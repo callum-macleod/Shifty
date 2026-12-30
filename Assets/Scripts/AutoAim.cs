@@ -42,7 +42,7 @@ public class AutoAim : MonoBehaviour
             ? 0.03f : 0.015f;
         radius.GetComponent<SpriteRenderer>().color = radius.GetComponent<SpriteRenderer>().color.WithAlpha(newAlpha);
 
-        print(Aim + " " + transform.right);
+        //print(Aim + " " + transform.right);
 
         Vector3 right = Vector3.ProjectOnPlane(transform.right, Vector3.forward);
         Vector3 aim = Vector3.ProjectOnPlane(Aim, Vector3.forward);

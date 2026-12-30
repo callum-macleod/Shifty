@@ -135,6 +135,15 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""StartBtn"",
+                    ""type"": ""Button"",
+                    ""id"": ""82a0a9ae-1cb2-4fba-b16f-c6aea4dc642d"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -225,6 +234,17 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
                     ""action"": ""Shoot"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5264f6cf-282c-4ac0-a832-14b750f99c6e"",
+                    ""path"": ""<Gamepad>/start"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""StartBtn"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -238,6 +258,7 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
         m_ActionMap_Sk8 = m_ActionMap.FindAction("Sk8", throwIfNotFound: true);
         m_ActionMap_Forward = m_ActionMap.FindAction("Forward", throwIfNotFound: true);
         m_ActionMap_Shoot = m_ActionMap.FindAction("Shoot", throwIfNotFound: true);
+        m_ActionMap_StartBtn = m_ActionMap.FindAction("StartBtn", throwIfNotFound: true);
     }
 
     ~@ShiftyControls()
@@ -323,6 +344,7 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_ActionMap_Sk8;
     private readonly InputAction m_ActionMap_Forward;
     private readonly InputAction m_ActionMap_Shoot;
+    private readonly InputAction m_ActionMap_StartBtn;
     /// <summary>
     /// Provides access to input actions defined in input action map "ActionMap".
     /// </summary>
@@ -354,6 +376,10 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "ActionMap/Shoot".
         /// </summary>
         public InputAction @Shoot => m_Wrapper.m_ActionMap_Shoot;
+        /// <summary>
+        /// Provides access to the underlying input action "ActionMap/StartBtn".
+        /// </summary>
+        public InputAction @StartBtn => m_Wrapper.m_ActionMap_StartBtn;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -395,6 +421,9 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
             @Shoot.started += instance.OnShoot;
             @Shoot.performed += instance.OnShoot;
             @Shoot.canceled += instance.OnShoot;
+            @StartBtn.started += instance.OnStartBtn;
+            @StartBtn.performed += instance.OnStartBtn;
+            @StartBtn.canceled += instance.OnStartBtn;
         }
 
         /// <summary>
@@ -421,6 +450,9 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
             @Shoot.started -= instance.OnShoot;
             @Shoot.performed -= instance.OnShoot;
             @Shoot.canceled -= instance.OnShoot;
+            @StartBtn.started -= instance.OnStartBtn;
+            @StartBtn.performed -= instance.OnStartBtn;
+            @StartBtn.canceled -= instance.OnStartBtn;
         }
 
         /// <summary>
@@ -496,5 +528,12 @@ public partial class @ShiftyControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnShoot(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "StartBtn" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnStartBtn(InputAction.CallbackContext context);
     }
 }

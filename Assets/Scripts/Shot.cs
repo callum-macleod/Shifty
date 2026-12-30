@@ -34,5 +34,9 @@ public class Shot : MonoBehaviour
             collision.gameObject.GetComponent<Enemy>().Die();
             Destroy(gameObject);
         }
+        else if (collision.gameObject.layer != (int)Layers.Player)
+        {
+            Destroy(gameObject);
+        }
     }
 }

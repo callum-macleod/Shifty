@@ -6,6 +6,7 @@ public enum Layers
     Wall = 6,
     Enemy = 7,
     NonBlinkable = 8,
+    Portal = 9,
 }
 
 public enum Ablities

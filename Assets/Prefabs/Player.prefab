@@ -229,7 +229,7 @@ GameObject:
   - component: {fileID: 6744673933570128321}
   - component: {fileID: 7860707174984205905}
   - component: {fileID: 3670080891706510861}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: TerrainCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -927,6 +927,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: {fileID: 8913126517450070906}
   aimIndicator: {fileID: 3841630075918456727}
+  HasTarget: 0
 --- !u!1 &6397768858873659374
 GameObject:
   m_ObjectHideFlags: 0
@@ -1247,7 +1248,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5787020216560492143}
   - component: {fileID: 8306866042139485391}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
